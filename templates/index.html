@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Optimizer</title>
+</head>
+<body>
+    <h2>Upload Resume and Job Ad</h2>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        
+        <label for="resume">Upload Resume:</label><br>
+        <input type="file" id="resume" name="resume" required><br><br>
+
+        <label for="jobad_text">Paste Job Ad Text:</label><br>
+        <textarea name="jobad_text" rows="10" cols="50" required></textarea><br><br>
+
+
+        <button type="submit">Optimize Resume</button>
+    </form>
+</body>
+</html>

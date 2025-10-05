@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Optimization Results</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #0078D7;
+            margin-bottom: 20px;
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .keyword {
+            background-color: #e9f5ff;
+            color: #0078D7;
+            padding: 10px 14px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            background-color: #0078D7;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .button:hover {
+            background-color: #005fa3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Optimized Keywords Found</h1>
+
+        {% if keywords %}
+            <div class="keywords">
+                {% for word in keywords %}
+                    <span class="keyword">{{ word }}</span>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No missing keywords detected — your resume already matches the job ad well! 🎉</p>
+        {% endif %}
+
+        <a href="{{ url_for('download_file', filename=download_filename) }}" class="button">
+            ⬇️ Download Optimized Resume
+        </a>
+    </div>
+</body>
+</html>
